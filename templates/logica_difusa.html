@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistemas IA</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles_logica_difusa.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles_ranges.css') }}">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-contenedor">
+            <h1 class="nav-logo">🤖 Lógica Difusa - Sistema de Riego de Plantas 💧</h1>
+            <div class="nav-opciones">
+                <a href="{{ url_for('index') }}" class="nav-opcion">
+                    🍳 Sistema Experto
+                </a>
+                <a href="{{ url_for('logica_difusa') }}" class="nav-opcion nav-activo">
+                    📊 Sistema Difuso
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="contenedor-principal">
+        <!-- PANEL IZQUIERDO -->
+        <div class="panel-izquierdo">
+            <h3>💧 Sistema de Riego Inteligente</h3>
+            
+            <form method="POST">
+                <div class="form-group">
+                    <label for="humedad">Humedad del suelo (%):</label>
+                    <input type="range" id="humedad" name="humedad" min="0" max="100" 
+                           value="{{ request.form.humedad|default(50, true) }}"
+                           oninput="this.nextElementSibling.textContent = this.value + '%'">
+                    <output>{{ request.form.humedad|default(50, true) }}%</output>
+                    
+                    <div class="rango-labels">
+                        <span class="rango-label">0%<br>Seco</span>
+                        <span class="rango-label">50%<br>Óptimo</span>
+                        <span class="rango-label">100%<br>Empapado</span>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="temperatura">Temperatura ambiente (°C):</label>
+                    <input type="range" id="temperatura" name="temperatura" min="0" max="40" 
+                           value="{{ request.form.temperatura|default(25, true) }}"
+                           oninput="this.nextElementSibling.textContent = this.value + '°C'">
+                    <output>{{ request.form.temperatura|default(25, true) }}°C</output>
+                    
+                    <div class="rango-labels">
+                        <span class="rango-label">0°<br>Frío</span>
+                        <span class="rango-label">20°<br>Templado</span>
+                        <span class="rango-label">40°<br>Calor</span>
+                    </div>
+                </div>
+                
+                <button type="submit">🌱 Calcular Riego</button>
+            </form>
+            {% if grafico_entradas %}
+            <div class="panel-grafico">
+                <h3>📈 Variables de Entrada</h3>
+                <img src="data:image/png;base64,{{ grafico_entradas }}" 
+                     alt="Gráfico de variables de entrada" style="width: 100%;">
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- PANEL DERECHO -->
+        <div class="panel-derecho">
+            <!-- ERROR -->
+            {% if mensaje_error %}
+            <div class="panel-sistema">
+                <h3>⚠️ Resultado del Análisis</h3>
+                <div class="mensaje-error">
+                    <p>{{ mensaje_error }}</p>
+                    <p>Valores ingresados: {{ request.form.humedad }}% humedad, {{ request.form.temperatura }}°C temperatura</p>
+                </div>
+            </div>
+
+            <!-- RECOMENDACIÓN SIN ERRORES -->
+            {% elif resultado %}
+            <div class="panel-sistema">
+                <h3>✅ Recomendación de Riego</h3>
+                <div class="recomendacion-principal">
+                    <div class="tiempo-riego">{{ tiempo_riego }} min</div>
+                    <p class="categoria-riego">Tiempo {{ resultado }}</p>
+                </div>
+                {% if activaciones_reglas %}
+                <h3>🎯 Activación de Reglas:</h3>
+                <div class="activaciones-container">
+                    {% for regla in activaciones_reglas %}
+                    <div class="activacion-item">
+                        <div class="activacion-header">
+                            <span class="activacion-numero">Regla {{ regla.numero }}:</span>
+                            <span class="activacion-porcentaje">{{ regla.porcentaje }}%</span>
+                        </div>
+                        <div class="activacion-descripcion">{{ regla.descripcion }}</div>
+                        <div class="activacion-bar">
+                            <div class="activacion-bar-fill" style="width: {{ regla.porcentaje }}%;"></div>
+                        </div>
+                        <div class="activacion-valor">Grado: {{ regla.activacion }}</div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <!-- GRÁFICO DE SALIDA -->
+                {% if grafico_salida %}
+                <div class="panel-grafico-salida">
+                    <h3>📊 Recomendación de Riego </h3>
+                    <img src="data:image/png;base64,{{ grafico_salida }}" 
+                        alt="Gráfico de tiempo de riego recomendado" style="width: 100%;">
+                </div>
+                {% endif %}
+
+            </div>
+
+            <!-- VISTA INICIAL -->
+            {% else %}
+            <div class="panel-sistema">
+                <h3>💡 Sistema de Riego Inteligente</h3>
+                <p class="texto-centro">Ingresa los valores de humedad y temperatura para calcular el tiempo de riego óptimo.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const inputs = document.querySelectorAll('input[type="range"]');
+            inputs.forEach(input => {
+                const output = input.nextElementSibling;
+                const sufijo = output.textContent.includes('%') ? '%' : '°C';
+                output.textContent = input.value + sufijo;
+                
+                // Escuchar cambios para efectos visuales
+                input.addEventListener('input', function() {
+                    output.textContent = this.value + sufijo;
+                });
+            });
+        });
+    </script>
+</body>
+</html>

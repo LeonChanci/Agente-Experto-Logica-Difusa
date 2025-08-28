@@ -1,0 +1,293 @@
+.contenedor-principal {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.panel-izquierdo {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    height: fit-content;
+    border-left: 4px solid #6c757d;
+}
+
+.panel-izquierdo h3 {
+    color: #495057;
+    padding-bottom: 7px;
+    border-bottom: 2px solid #ecf0f1;
+}
+
+.panel-derecho {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.panel-derecho h3 {
+    color: #495057;
+    padding-bottom: 7px;
+    border-bottom: 2px solid #ecf0f1;
+}
+
+.panel-sistema {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    border-left: 4px solid #6c757d;
+}
+
+.panel-sistema h3 {
+    color: #495057;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #ecf0f1;
+}
+
+.panel-inferior {
+    grid-column: 1 / -1;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.recomendacion-principal {
+    text-align: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #e8f6ff 0%, #d1edff 100%);
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border-left: 4px solid #3498db;
+}
+
+.tiempo-riego {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: #2c3e50;
+    margin: 0;
+}
+
+.categoria-riego {
+    font-size: 1.2em;
+    color: #7f8c8d;
+    margin: 5px 0 0 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ===== ESTILOS PARA REGLAS FUZIFICADAS DEL SISTEMA ===== */
+.activaciones-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.activacion-item {
+    padding: 2px;
+    background: white;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.activacion-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.activacion-numero {
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.activacion-porcentaje {
+    font-weight: bold;
+    color: #e74c3c;
+}
+
+.activacion-descripcion {
+    font-size: 0.9em;
+    color: #7f8c8d;
+    margin-bottom: 8px;
+}
+
+.activacion-bar {
+    width: 100%;
+    height: 5px;
+    background: #ecf0f1;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 5px;
+}
+
+.activacion-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #3498db, #2ecc71);
+    transition: width 0.3s ease;
+}
+
+.activacion-valor {
+    font-size: 0.8em;
+    color: #95a5a6;
+    text-align: right;
+}
+
+
+
+
+
+
+
+
+
+
+
+/* ===== PANEL DE GRÁFICO ===== */
+.panel-grafico {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+.panel-grafico-salida {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border-left: 4px solid #28a745;
+}
+
+.panel-grafico-salida h3 {
+    margin-top: 0;
+    color: #28a745;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 968px) {
+    .contenedor-principal{
+        grid-template-columns: 1fr;
+    }
+    
+    .panel-inferior {
+        margin-top: 20px;
+    }
+    
+    .tiempo-riego {
+        font-size: 2em;
+    }
+}
+
+/* FORM */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.form-group input[type="range"] {
+    width: 100%;
+    margin: 10px 0;
+}
+
+.form-group output {
+    display: block;
+    text-align: center;
+    font-weight: bold;
+    color: #3498db;
+}
+
+
+
+
+
+
+
+
+
+
+/* Mejorar visualización de inputs range */
+input[type="range"] {
+    width: 100%;
+    height: 8px;
+    border-radius: 4px;
+    background: #ddd;
+    outline: none;
+    margin: 15px 0;
+    -webkit-appearance: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #3498db;
+    cursor: pointer;
+    border: 2px solid white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #3498db;
+    cursor: pointer;
+    border: 2px solid white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* Estilos para los outputs */
+output {
+    display: inline-block;
+    min-width: 60px;
+    text-align: center;
+    font-weight: bold;
+    color: #2c3e50;
+    background: #f8f9fa;
+    padding: 5px 10px;
+    border-radius: 15px;
+    border: 2px solid #3498db;
+}
+
+
+
+
+
+
+
+/* Estilos para mensajes de error */
+.mensaje-error {
+    padding: 20px;
+    background: #ffe6e6;
+    border: 2px solid #e74c3c;
+    border-radius: 8px;
+    color: #c0392b;
+}
+
+.mensaje-error p {
+    margin: 5px 0;
+}

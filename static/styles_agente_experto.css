@@ -1,0 +1,305 @@
+.contenedor-principal {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ===== PANEL IZQUIERDO  */
+.panel-izquierdo {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    height: fit-content;
+    border-left: 4px solid #6c757d;
+}
+
+.panel-izquierdo h3 {
+    color: #495057;
+    padding-bottom: 7px;
+    border-bottom: 2px solid #ecf0f1;
+}
+
+/* ===== PANEL DERECHO ===== */
+.panel-derecho {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.panel-sistema {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    border-left: 4px solid #6c757d;
+}
+
+.panel-sistema h3 {
+    color: #495057;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #ecf0f1;
+}
+
+.contador {
+    background: #3498db;
+    color: white;
+    padding: 4px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.lista-items {
+    max-height: 200px;
+    overflow-y: auto;
+    background: white;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #dee2e6;
+}
+
+.item-sistema {
+    padding: 8px 10px;
+    margin: 5px 0;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    word-break: break-all;
+    line-height: 1.4;
+    background: #e9ecef;
+}
+
+.item-agenda {
+    background: #e7f5ff;
+    border-left: 3px solid #0d6efd;
+}
+
+.item-fact {
+    background: #f8f9fa;
+    border-left: 3px solid #20c997;
+}
+
+
+
+
+
+
+
+
+
+/* ===== DROPDOWN ===== */
+.dropdown-options {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 2px solid #ddd;
+    border-top: none;
+    border-radius: 0 0 5px 5px;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 1000;
+    width: 100%;
+}
+
+.dropdown-select {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    background: white;
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.contenedor-flex-dropdown {
+    display: flex;
+    gap: 10px;
+    align-items: stretch;
+    margin-bottom: 15px;
+}
+
+.contenedor-dropdown {
+    flex: 3;
+    position: relative;
+}
+
+.contenedor-boton {
+    flex: 1;
+}
+
+/* ===== CHECKBOXES ===== */
+.dropdown-option {
+    padding: 6px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-radius: 4px;
+    margin: 2px 4px;
+}
+
+.dropdown-option:hover {
+    background: #f8f9fa;
+}
+
+.dropdown-option input[type="checkbox"] {
+    display: none;
+}
+
+.dropdown-option .label-completo {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    border-radius: 4px;
+}
+
+.dropdown-option .label-completo::before {
+    content: "";
+    width: 18px;
+    height: 18px;
+    border: 2px solid #ddd;
+    border-radius: 3px;
+    margin-right: 12px;
+    background: white;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dropdown-option input[type="checkbox"]:checked + .label-completo::before {
+    content: "✓";
+    background: #3498db;
+    border-color: #3498db;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.dropdown-option input[type="checkbox"]:checked + .label-completo {
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.dropdown-option:active {
+    background: #e9ecef;
+    transform: translateY(1px);
+}
+
+
+
+
+
+
+
+
+/* Botón externo de limpiar */
+.btn-limpiar {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    height: auto;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+}
+
+.btn-limpiar:hover {
+    background: #c0392b;
+    transform: scale(1.02);
+}
+
+.btn-limpiar:active {
+    transform: scale(0.98);
+}
+
+
+
+
+
+
+
+
+
+/* ===== RESULTADOS Y ESTADOS ===== */
+.seleccionados {
+    margin: 15px 0;
+    padding: 15px;
+    background: #e8f6ff;
+    border-radius: 5px;
+    border-left: 4px solid #3498db;
+}
+
+.resultado {
+    margin-top: 20px;
+    padding: 15px;
+    background: #e8f6ff;
+    border-radius: 5px;
+    border-left: 4px solid #3498db;
+}
+
+.error {
+    background: #ffe6e6 !important;
+    border-left-color: #e74c3c !important;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .contenedor-principal {
+        grid-template-columns: 1fr;
+    }
+    
+    .panel-derecho {
+        order: -1;
+    }
+    
+    .contenedor-flex-dropdown {
+        flex-direction: column;
+    }
+    
+    .dropdown {
+        margin-bottom: 10px;
+    }
+    
+    .btn-limpiar {
+        width: 100%;
+    }
+    
+    .panel-sistema {
+        padding: 15px;
+    }
+    
+    .lista-items {
+        max-height: 150px;
+    }
+}
+
+/* ===== UTILIDADES ===== */
+.texto-centro {
+    color: #7f8c8d;
+    text-align: center;
+    padding: 20px;
+}
+
+.feedback-positivo {
+    background: #27ae60 !important;
+}

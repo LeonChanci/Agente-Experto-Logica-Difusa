@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistemas IA</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles_agente_experto.css') }}">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-contenedor">
+            <h1 class="nav-logo">🤖 Agente Experto - Chef Virtual 🍳 </h1>
+            <div class="nav-opciones">
+                <a href="{{ url_for('index') }}" class="nav-opcion {% if request.endpoint == 'index' %}nav-activo{% endif %}">
+                    🍳 Sistema Experto
+                </a>
+                <a href="{{ url_for('logica_difusa') }}" class="nav-opcion {% if request.endpoint == 'logica_difusa' %}nav-activo{% endif %}">
+                    📊 Sistema Difuso
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="contenedor-principal">
+        <!-- PANEL IZQUIERDO -->
+        <div class="panel-izquierdo">
+            <h3> 🍳 Chef Virtual</h3>
+            <p>Selecciona los ingredientes disponibles:</p>
+            
+            <form method="POST" id="ingredientesForm">
+                <div class="contenedor-flex-dropdown">
+
+                    <div class="contenedor-dropdown">
+                        <div class="dropdown">
+                            <div class="dropdown-select" onclick="toggleDropdown()">
+                                🥗 Selecciona ingredientes (haz clic)
+                            </div>
+                            <div class="dropdown-options" id="dropdownOptions">
+                                {% for ingrediente in todos_ingredientes %}
+                                <div class="dropdown-option">
+                                    <input type="checkbox" name="ingredientes" value="{{ ingrediente }}" 
+                                           id="ingrediente-{{ ingrediente }}" {% if ingrediente in ingredientes_seleccionados %}checked{% endif %}>
+                                    <label for="ingrediente-{{ ingrediente }}" class="label-completo">
+                                        {{ ingrediente|title }}
+                                    </label>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contenedor-boton">
+                        <button type="button" onclick="limpiarChecks()" class="btn-limpiar" 
+                                title="Deseleccionar todos los ingredientes">
+                            🗑️
+                        </button>
+                    </div>
+                </div>
+            
+                <button type="submit">Recomendación del Chef</button>
+            </form>
+
+            {% if ingredientes_seleccionados %}
+            <div class="seleccionados">
+                <strong>✅ Ingredientes seleccionados:</strong><br>
+                {{ ingredientes_seleccionados|join(', ') }}
+            </div>
+            {% endif %}
+
+            {% if recomendacion %}
+            <div class="resultado">
+                <h3>¡RECOMENDACIÓN!</h3>
+                <p><strong>{{ recomendacion }}</strong></p>
+                <p><small>Puntaje: {{ puntaje }}/100</small></p>
+            </div>
+            {% elif ingredientes_seleccionados and not recomendacion %}
+            <div class="resultado error">
+                <p>😕 No tengo recetas para solo <strong>{{ ingredientes_seleccionados|join(', ') }}</strong></p>
+            </div>
+            {% endif %}
+        </div>
+
+
+        <!-- PANEL DERECHO -->
+        <div class="panel-derecho">
+            <div class="panel-sistema">
+                <h3>Agenda 
+                    {% if estado_sistema %}<span class="contador">{{ estado_sistema.agenda_pendientes|length }}</span>{% endif %}
+                </h3>
+                <div class="lista-items">
+                    {% if estado_sistema and estado_sistema.agenda_pendientes %}
+                        {% for item in estado_sistema.agenda_pendientes %}
+                        <div class="item-sistema item-agenda">{{ item }}</div>
+                        {% endfor %}
+                    {% else %}
+                        <p class="texto-centro">No hay reglas pendientes de ejecución</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="panel-sistema">
+                <h3>Facts 
+                    {% if estado_sistema %}<span class="contador">{{ estado_sistema.total_facts }}</span>{% endif %}
+                </h3>
+                <div class="lista-items">
+                    {% if estado_sistema and estado_sistema.facts %}
+                        {% for fact in estado_sistema.facts %}
+                        <div class="item-sistema item-fact">{{ fact }}</div>
+                        {% endfor %}
+                    {% else %}
+                        <p class="texto-centro">Los hechos aparecerán aquí después de ejecutar</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    
+    <script>
+        function toggleDropdown() {
+            const options = document.getElementById('dropdownOptions');
+            if (options.style.display === 'block') {
+                options.style.display = 'none';
+            } else {
+                options.style.display = 'block';
+            }
+        }
+    
+        document.addEventListener('click', function(event) {
+            const dropdown = document.querySelector('.dropdown');
+            const options = document.getElementById('dropdownOptions');
+            const dropdownSelect = document.querySelector('.dropdown-select');
+            
+            if (!dropdown.contains(event.target) && event.target !== dropdownSelect) {
+                options.style.display = 'none';
+            }
+        });
+    
+        // Hacer que todo el renglón sea clickeable
+        document.querySelectorAll('.dropdown-option').forEach(option => {
+            option.addEventListener('click', function(e) {
+                const checkbox = this.querySelector('input[type="checkbox"]');
+                if (checkbox) {
+                    checkbox.checked = !checkbox.checked;
+                    // Disparar el evento change
+                    const event = new Event('change', { bubbles: true });
+                    checkbox.dispatchEvent(event);
+                }
+            });
+        });
+    
+        document.querySelectorAll('input[name="ingredientes"]').forEach(checkbox => {
+            checkbox.addEventListener('change', updateSelectText);
+        });
+    
+        function updateSelectText() {
+            const selected = Array.from(document.querySelectorAll('input[name="ingredientes"]:checked'))
+                                .map(cb => cb.value);
+            const selectText = document.querySelector('.dropdown-select');
+            
+            if (selected.length === 0) {
+                selectText.textContent = '🥗 Selecciona ingredientes (haz clic)';
+            } else {
+                selectText.textContent = `✅ ${selected.length} ingrediente(s) seleccionado(s)`;
+            }
+        }
+    
+        function limpiarChecks() {
+            const checkboxes = document.querySelectorAll('input[name="ingredientes"]');
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = false;
+            });
+            
+            updateSelectText();
+            
+            const options = document.getElementById('dropdownOptions');
+            if (options) {
+                options.style.display = 'none';
+            }
+            
+            const botonExterno = document.querySelector('.btn-limpiar');
+            if (botonExterno) {
+                const textoOriginal = botonExterno.textContent;
+                botonExterno.textContent = '✅';
+                botonExterno.style.background = '#27ae60';
+                
+                setTimeout(() => {
+                    botonExterno.textContent = textoOriginal;
+                    botonExterno.style.background = '';
+                }, 1000);
+            }
+        }
+    
+        document.addEventListener('DOMContentLoaded', function() {
+            updateSelectText();
+            
+            // Inicializar todos los checkboxes
+            document.querySelectorAll('.dropdown-option').forEach(option => {
+                const checkbox = option.querySelector('input[type="checkbox"]');
+                const label = option.querySelector('.label-completo');
+                
+                if (checkbox && label) {
+                    if (checkbox.checked) {
+                        label.classList.add('checked');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+/* ===== SLIDER DE HUMEDAD (Azul a Verde) ===== */
+#humedad {
+    width: 100%;
+    height: 8px;
+    border-radius: 4px;
+    outline: none;
+    margin: 15px 0;
+    -webkit-appearance: none;
+    background: linear-gradient(90deg, 
+        #e0f7fa 0%,    /* Muy seco - azul claro */
+        #81d4fa 25%,   /* Seco - azul */
+        #4fc3f7 50%,   /* Óptimo - azul medio */
+        #29b6f6 75%,   /* Húmedo - azul fuerte */
+        #0288d1 100%   /* Muy húmedo - azul oscuro */
+    );
+}
+
+/* ===== SLIDER DE TEMPERATURA (Azul a Rojo) ===== */
+#temperatura {
+    width: 100%;
+    height: 8px;
+    border-radius: 4px;
+    outline: none;
+    margin: 15px 0;
+    -webkit-appearance: none;
+    background: linear-gradient(90deg, 
+        #0288d1 0%,    /* Muy frío - azul claro */
+        #29b6f6 10%,   /* Frío - azul */
+        #4fc3f7 20%,   /* Fresco - azul medio */
+        #81d4fa 30%,   /* Templado - azul suave */
+        #e0f7fa 40%,   /* Neutral - azul muy claro */
+        #fff9c4 50%,   /* Cálido - amarillo claro */
+        #ffecb3 60%,   /* Caliente - amarillo */
+        #ffcc80 70%,   /* Muy caliente - naranja claro */
+        #ffb74d 80%,   /* Caluroso - naranja */
+        #ff9800 90%,   /* Muy caluroso - naranja fuerte */
+        #f44336 100%   /* Extremo - rojo */
+    );
+}
+
+/* ===== THUMBS (circulos deslizadores) ===== */
+#humedad::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #1565c0;
+    cursor: pointer;
+    border: 3px solid white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    transition: all 0.2s ease;
+}
+
+#temperatura::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #d32f2f;
+    cursor: pointer;
+    border: 3px solid white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    transition: all 0.2s ease;
+}
+
+#humedad::-moz-range-thumb,
+#temperatura::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #1565c0;
+    cursor: pointer;
+    border: 3px solid white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+#temperatura::-moz-range-thumb {
+    background: #d32f2f;
+}
+
+/* Efectos hover */
+#humedad::-webkit-slider-thumb:hover,
+#temperatura::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+/* ===== TRACK (fondo del slider) ===== */
+#humedad::-webkit-slider-runnable-track,
+#temperatura::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 8px;
+    border-radius: 4px;
+    border: none;
+}
+
+#humedad::-moz-range-track,
+#temperatura::-moz-range-track {
+    width: 100%;
+    height: 8px;
+    border-radius: 4px;
+    border: none;
+}
+
+/* ===== LABELS DESCRIPTIVOS ===== */
+.rango-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 5px;
+    font-size: 11px;
+    color: #7f8c8d;
+}
+
+.rango-label {
+    text-align: center;
+    flex: 1;
+}
